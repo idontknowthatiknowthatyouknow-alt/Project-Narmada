@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NarmadaPulse Jabalpur — Civic river conservation & environmental intelligence prototype for Project Narmada (Problem Statement 03)." />
+  <title>NarmadaPulse Jabalpur | Project Narmada</title>
+
+  <!-- Typography: Space Grotesk, Inter, Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles/main.css" />
+
+  <!-- Ordered deferred scripts for zero-build file:// & HTTP compatibility -->
+  <script defer src="./js/i18n.js"></script>
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/map-chart.js"></script>
+  <script defer src="./js/simulator.js"></script>
+  <script defer src="./js/assistant-report.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to main content</a>
+
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#overview" class="brand" aria-label="NarmadaPulse Jabalpur Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect width="32" height="32" rx="8" fill="#0B4F6C" />
+            <path d="M5 17c3-3 5-3 8 0s5 3 8 0 4-3 6 0" stroke="#14919B" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M5 22c3-2.5 5-2.5 8 0s5 2.5 8 0 4-2.5 6 0" stroke="#A7E8EB" stroke-width="2" stroke-linecap="round" />
+            <circle cx="16" cy="9" r="3" fill="#E07A2E" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong data-i18n="brand.title">NarmadaPulse</strong>
+          <small data-i18n="brand.subtitle">Jabalpur</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#overview" class="nav-link" data-i18n="nav.overview">Overview</a>
+        <a href="#hotspot-map" class="nav-link" data-i18n="nav.map">Hotspot Map</a>
+        <a href="#simulator" class="nav-link" data-i18n="nav.simulator">Simulator</a>
+        <a href="#awareness" class="nav-link" data-i18n="nav.awareness">Awareness Hub</a>
+        <a href="#reports" class="nav-link" data-i18n="nav.reports">Citizen Reports</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="lang-toggle"
+          class="lang-toggle"
+          aria-pressed="false"
+          aria-label="Switch language between English and Hindi"
+        >
+          <span class="lang-pill lang-pill--en is-active">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-pill lang-pill--hi">हिंदी</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mandatory Simulated Data Compliance Banner -->
+    <div class="sim-banner" role="note" aria-live="polite">
+      <div class="container sim-banner-inner">
+        <span class="sim-dot" aria-hidden="true"></span>
+        <p data-i18n="disclaimer.banner">
+          Prototype using sample &amp; simulated data — predictions and alerts are simulated.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero & Live Virtual River Health Overview -->
+    <section class="hero-section" id="overview" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-badge" data-i18n="hero.eyebrow">
+            Problem Statement 03 • Project Narmada
+          </span>
+          <h1 id="hero-heading" data-i18n="hero.title">
+            Environmental Intelligence for Jabalpur’s Narmada Stretch
+          </h1>
+          <p class="hero-lead" data-i18n="hero.subtitle">
+            Monitor simulated ghat water quality, model drain-diversion impact, explore conservation awareness, and submit strictly anonymous civic pollution reports.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#hotspot-map" class="btn btn-primary" data-i18n="hero.ctaMap">
+              Inspect Hotspot Map
+            </a>
+            <a href="#simulator" class="btn btn-secondary" data-i18n="hero.ctaSim">
+              Run Impact Simulator
+            </a>
+            <a href="#reports" class="btn btn-ghost" data-i18n="hero.ctaReport">
+              Report Anonymously
+            </a>
+          </div>
+        </div>
+
+        <!-- Simulated Overall River Health Gauge Card -->
+        <div class="hero-score-card" aria-live="polite">
+          <div class="score-card-top">
+            <span class="score-label" data-i18n="hero.healthLabel">Simulated Narmada Health Score</span>
+            <span class="sim-chip" data-i18n="common.simulatedTag">Simulated</span>
+          </div>
+
+          <div class="gauge-wrap">
+            <svg class="radial-gauge" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
+              <circle class="gauge-track" cx="80" cy="80" r="66" />
+              <circle class="gauge-fill" id="hero-score-ring" cx="80" cy="80" r="66" />
+            </svg>
+            <div class="gauge-center">
+              <span class="gauge-number" id="hero-score-value">64</span>
+              <span class="gauge-max">/100</span>
+            </div>
+          </div>
+
+          <div class="score-status-pill status-moderate" id="hero-score-status" data-i18n="hero.healthStatus">
+            Moderate Stress — Urban Drain Pressure
+          </div>
+          <p class="score-caption" data-i18n="hero.healthNote">
+            Composite index across 8 Jabalpur monitoring nodes (Gwarighat to Bhedaghat).
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Key KPI Cards -->
+      <div class="container kpi-grid" aria-label="Key Water Quality Indicators">
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-title" data-i18n="kpi.doTitle">Dissolved Oxygen (DO)</span>
+            <span class="kpi-badge kpi-badge--ok" data-i18n="kpi.doStatus">Moderate</span>
+          </div>
+          <div class="kpi-value">
+            <span id="kpi-do">6.2</span> <small data-i18n="units.mgL">mg/L</small>
+          </div>
+          <p class="kpi-sub" data-i18n="kpi.doTarget">Healthy aquatic target: ≥ 6.0 mg/L</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-title" data-i18n="kpi.bodTitle">Biochemical Oxygen Demand</span>
+            <span class="kpi-badge kpi-badge--warn" data-i18n="kpi.bodStatus">Elevated</span>
+          </div>
+          <div class="kpi-value">
+            <span id="kpi-bod">4.8</span> <small data-i18n="units.mgL">mg/L</small>
+          </div>
+          <p class="kpi-sub" data-i18n="kpi.bodTarget">Bathing standard: ≤ 3.0 mg/L</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-title" data-i18n="kpi.phTitle">Average River pH</span>
+            <span class="kpi-badge kpi-badge--ok" data-i18n="kpi.phStatus">Balanced</span>
+          </div>
+          <div class="kpi-value">
+            <span id="kpi-ph">7.6</span> <small>pH</small>
+          </div>
+          <p class="kpi-sub" data-i18n="kpi.phTarget">Safe range: 6.5 – 8.5</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-title" data-i18n="kpi.alertsTitle">Active Drain Alerts</span>
+            <span class="kpi-badge kpi-badge--crit" data-i18n="kpi.alertsStatus">Live Feed</span>
+          </div>
+          <div class="kpi-value">
+            <span id="kpi-alerts">14</span> <small data-i18n="units.alerts">alerts</small>
+          </div>
+          <p class="kpi-sub" data-i18n="kpi.alertsTarget">Updates with anonymous citizen reports</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Jabalpur River Stretch & Hotspot Map -->
+    <section class="section" id="hotspot-map" aria-labelledby="map-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="map.tag">Offline Vector Monitoring</span>
+            <h2 id="map-heading" data-i18n="map.title">Jabalpur River Stretch &amp; Hotspot Map</h2>
+            <p class="section-desc" data-i18n="map.subtitle">
+              Select any ghat or inflow drain node along the Narmada stretch to inspect simulated water quality and seasonal trends.
+            </p>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <!-- Left: Crisp Inline SVG Map -->
+          <div class="card map-card">
+            <div class="map-toolbar">
+              <div class="map-legend" aria-label="Map Legend">
+                <span class="legend-item"><i class="dot dot-good"></i><span data-i18n="status.good">Good</span></span>
+                <span class="legend-item"><i class="dot dot-moderate"></i><span data-i18n="status.moderate">Moderate</span></span>
+                <span class="legend-item"><i class="dot dot-high"></i><span data-i18n="status.high">High Risk</span></span>
+                <span class="legend-item"><i class="dot dot-critical"></i><span data-i18n="status.critical">Critical</span></span>
+              </div>
+              <span class="flow-indicator" data-i18n="map.flowDir">Flow: East → West</span>
+            </div>
+
+            <div class="svg-wrapper">
+              <svg
+                id="narmada-svg-map"
+                viewBox="0 0 820 430"
+                role="img"
+                aria-label="Interactive Jabalpur Narmada river hotspot map"
+              >
+                <defs>
+                  <linearGradient id="riverGrad" x1="100%" y1="0%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#14919B" />
+                    <stop offset="45%" stop-color="#0E7488" />
+                    <stop offset="70%" stop-color="#0B4F6C" />
+                    <stop offset="100%" stop-color="#14919B" />
+                  </linearGradient>
+                  <linearGradient id="landGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#EEF5F5" />
+                    <stop offset="100%" stop-color="#F7F9F8" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Subtle Map Backdrop -->
+                <rect x="0" y="0" width="820" height="430" rx="14" fill="url(#landGrad)" />
+
+                <!-- Subtle Coordinate Grid -->
+                <g stroke="#DCE8E9" stroke-width="1" stroke-dasharray="4 4">
+                  <line x1="0" y1="110" x2="820" y2="110" />
+                  <line x1="0" y1="220" x2="820" y2="220" />
+                  <line x1="0" y1="330" x2="820" y2="330" />
+                  <line x1="170" y1="0" x2="170" y2="430" />
+                  <line x1="390" y1="0" x2="390" y2="430" />
+                  <line x1="610" y1="0" x2="610" y2="430" />
+                </g>
+
+                <!-- Jabalpur Urban Catchment Zone -->
+                <path
+                  d="M360,25 C490,20 620,30 695,120 C675,180 540,185 415,175 C355,165 320,90 360,25 Z"
+                  fill="#E4ECEE"
+                  opacity="0.7"
+                />
+                <text x="515" y="74" class="svg-zone-label" data-i18n-svg="map.urbanZone">Jabalpur Urban Catchment</text>
+
+                <!-- Marble Gorge Zone near Bhedaghat -->
+                <path
+                  d="M35,165 C90,145 145,160 155,235 C140,295 75,300 30,260 Z"
+                  fill="#E7EFF2"
+                  stroke="#BFD4DB"
+                  stroke-width="1.2"
+                  stroke-dasharray="3 3"
+                />
+                <text x="92" y="180" class="svg-zone-label" data-i18n-svg="map.gorgeZone">Marble Gorge</text>
+
+                <!-- Tributary: Pariyat Nala (North-East to Tilwara/Jilhari stretch) -->
+                <path
+                  d="M340,22 C338,75 352,135 375,198"
+                  fill="none"
+                  stroke="#E07A2E"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-dasharray="6 4"
+                />
+
+                <!-- Tributary: Untreated Urban Drains Cluster -->
+                <path
+                  d="M575,88 C565,130 555,168 548,210"
+                  fill="none"
+                  stroke="#C93B3B"
+                  stroke-width="5.5"
+                  stroke-linecap="round"
+                  stroke-dasharray="5 4"
+                />
+
+                <!-- Tributary: Gaur River Confluence (South-East) -->
+                <path
+                  d="M675,392 C660,340 652,296 645,255"
+                  fill="none"
+                  stroke="#2B8A96"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                />
+
+                <!-- Main Narmada River Channel (East -> West) -->
+                <path
+                  d="M785,260 C715,270 675,260 635,244 C575,218 525,205 468,218 C410,232 365,202 315,216 C258,232 215,265 162,250 C112,235 76,225 32,232"
+                  fill="none"
+                  stroke="#B8E5E8"
+                  stroke-width="34"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M785,260 C715,270 675,260 635,244 C575,218 525,205 468,218 C410,232 365,202 315,216 C258,232 215,265 162,250 C112,235 76,225 32,232"
+                  fill="none"
+                  stroke="url(#riverGrad)"
+                  stroke-width="20"
+                  stroke-linecap="round"
+                />
+
+                <!-- Flow Direction Chevrons -->
+                <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+                  <polyline points="738,257 729,262 738,267" />
+                  <polyline points="502,208 493,213 502,218" />
+                  <polyline points="232,239 223,244 232,249" />
+                  <polyline points="116,232 107,236 116,242" />
+                </g>
+
+                <!-- Interactive Hotspot Nodes -->
+                <!-- 1. Gwarighat (East Upstream Ghat) -->
+                <g class="map-node is-selected" data-hotspot-id="gwarighat" tabindex="0" role="button" aria-pressed="true">
+                  <circle class="node-pulse" cx="722" cy="264" r="18" />
+                  <circle class="node-circle status-moderate" cx="722" cy="264" r="10" />
+                  <text class="node-label" x="722" y="298" text-anchor="middle" data-i18n-svg="hotspot.gwarighat">Gwarighat</text>
+                </g>
+
+                <!-- 2. Gaur River Confluence (South-East Inflow) -->
+                <g class="map-node node-inflow" data-hotspot-id="gaur" tabindex="0" role="button" aria-pressed="false">
+                  <circle class="node-pulse" cx="652" cy="316" r="16" />
+                  <polygon class="node-diamond status-moderate" points="652,304 664,316 652,328 640,316" />
+                  <text class="node-label" x="652" y="348" text-anchor="middle" data-i18n-svg="hotspot.gaur">Gaur Confluence</text>
+                </g>
+
+                <!-- 3. Untreated Urban Drains -->
+                <g class="map-node node-inflow" data-hotspot-id="urban-drains" tabindex="0" role="button" aria-pressed="false">
+                  <circle class="node-pulse" cx="556" cy="144" r="17" />
+                  <polygon class="node-diamond status-critical" points="556,131 569,144 556,157 543,144" />
+                  <text class="node-label" x="556" y="118" text-anchor="middle" data-i18n-svg="hotspot.urbanDrains">Urban Drains</text>
+                </g>
+
+                <!-- 4. Jilhari Ghat -->
+                <g class="map-node" data-hotspot-id="jilhari" tabindex="0" role="button" aria-pressed="false">
+                  <circle class="node-pulse" cx="482" cy="214" r="18" />
+                  <circle class="node-circle status-high" cx="482" cy="214" r="10" />
+                  <text class="node-label" x="482" y="249" text-anchor="middle" data-i18n-svg="hotspot.jilhari">Jilhari Ghat</text>
+                </g>
+
+                <!-- 5. Pariyat Inflow -->
+                <g class="map-node node-inflow" data-hotspot-id="pariyat" tabindex="0" role="button" aria-pressed="false">
+                  <circle class="node-pulse" cx="356" cy="128" r="17" />
+                  <polygon class="node-diamond status-high" points="356,115 369,128 356,141 343,128" />
+                  <text class="node-label" x="356" y="102" text-anchor="middle" data-i18n-svg="hotspot.pariyat">Pariyat Inflow</text>
+                </g>
+
+                <!-- 6. Tilwara Ghat -->
+                <g class="map-node" data-hotspot-id="tilwara" tabindex="0" role="button" aria-pressed="false">
+                  <circle class="node-pulse" cx="322" cy="214" r="18" />
+                  <circle class="node-circle status-moderate" cx="322" cy="214" r="10" />
+                  <text class="node-label" x="322" y="249" text-anchor="middle" data-i18n-svg="hotspot.tilwara">Tilwara Ghat</text>
+                </g>
+
+                <!-- 7. Lamheta Ghat -->
+                <g class="map-node" data-hotspot-id="lamheta" tabindex="0" role="button" aria-pressed="false">
+                  <circle class="node-pulse" cx="195" cy="252" r="18" />
+                  <circle class="node-circle status-good" cx="195" cy="252" r="10" />
+                  <text class="node-label" x="195" y="287" text-anchor="middle" data-i18n-svg="hotspot.lamheta">Lamheta Ghat</text>
+                </g>
+
+                <!-- 8. Bhedaghat (West Downstream Gorge) -->
+                <g class="map-node" data-hotspot-id="bhedaghat" tabindex="0" role="button" aria-pressed="false">
+                  <circle class="node-pulse" cx="76" cy="229" r="18" />
+                  <circle class="node-circle status-good" cx="76" cy="229" r="10" />
+                  <text class="node-label" x="76" y="264" text-anchor="middle" data-i18n-svg="hotspot.bhedaghat">Bhedaghat</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Accessible Quick Hotspot Pills -->
+            <div class="hotspot-pills" id="hotspot-pills" role="group" aria-label="Hotspot Quick Selector"></div>
+          </div>
+
+          <!-- Right: Water Quality Detail Panel + HTML5 Canvas Chart -->
+          <div class="card detail-card" aria-live="polite">
+            <div class="detail-head">
+              <div>
+                <span class="node-type-badge" id="panel-node-type">Ghat Monitoring Node</span>
+                <h3 id="panel-location-name">Gwarighat</h3>
+              </div>
+              <div class="detail-badges">
+                <span class="risk-badge status-moderate" id="panel-risk-badge">Moderate</span>
+                <span class="alert-count-pill">
+                  <span id="panel-alert-count">2</span>
+                  <span data-i18n="map.alertsUnit">alerts</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-tile">
+                <span class="metric-label" data-i18n="metrics.ph">pH Level</span>
+                <strong class="metric-val" id="panel-ph">7.7</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label" data-i18n="metrics.do">DO (mg/L)</span>
+                <strong class="metric-val" id="panel-do">6.5</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label" data-i18n="metrics.bod">BOD (mg/L)</span>
+                <strong class="metric-val" id="panel-bod">3.9</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label" data-i18n="metrics.turbidity">Turbidity (NTU)</span>
+                <strong class="metric-val" id="panel-turbidity">18</strong>
+              </div>
+            </div>
+
+            <p class="panel-note" id="panel-note"></p>
+
+            <!-- Interactive HTML5 Canvas Trend Chart -->
+            <div class="chart-box">
+              <div class="chart-header">
+                <div>
+                  <h4 data-i18n="chart.title">Seasonal Sample Trend</h4>
+                  <small id="chart-subtitle" data-i18n="chart.subtitle">Monthly simulated readings (Jan–Dec)</small>
+                </div>
+                <div class="chart-metric-tabs" role="tablist" aria-label="Trend Metric Selector">
+                  <button type="button" class="chart-tab is-active" data-metric="do" role="tab" aria-selected="true" data-i18n="chart.tabDo">DO</button>
+                  <button type="button" class="chart-tab" data-metric="bod" role="tab" aria-selected="false" data-i18n="chart.tabBod">BOD</button>
+                  <button type="button" class="chart-tab" data-metric="turbidity" role="tab" aria-selected="false" data-i18n="chart.tabTurb">Turbidity</button>
+                </div>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="trend-canvas" width="520" height="220" aria-label="Water quality seasonal trend chart"></canvas>
+              </div>
+              <div class="chart-hover-bar" id="chart-hover-bar" data-i18n="chart.hoverHint">
+                Hover or tap points on the chart to inspect monthly sample values.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Drain-Diversion & Conservation Impact Simulator -->
+    <section class="section section-alt" id="simulator" aria-labelledby="sim-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="sim.tag">Interactive Policy Model</span>
+            <h2 id="sim-heading" data-i18n="sim.title">Drain-Diversion &amp; Conservation Impact Simulator</h2>
+            <p class="section-desc" data-i18n="sim.subtitle">
+              Adjust municipal intervention levers to preview simulated improvements in River Health Score, water safety class, and visual clarity.
+            </p>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Controls Card -->
+          <div class="card sim-controls">
+            <div class="preset-row" role="group" aria-label="Simulation Presets">
+              <button type="button" class="preset-btn is-active" data-preset="baseline" data-i18n="sim.presetBaseline">Current Baseline</button>
+              <button type="button" class="preset-btn" data-preset="ngt" data-i18n="sim.presetNgt">NGT Target Plan</button>
+              <button type="button" class="preset-btn" data-preset="zero" data-i18n="sim.presetZero">Zero Untreated Discharge</button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="slider-diversion" data-i18n="sim.sliderDiversion">Untreated Drain Diversion (%)</label>
+                <output id="val-diversion" for="slider-diversion">25%</output>
+              </div>
+              <input type="range" id="slider-diversion" min="0" max="100" value="25" />
+              <p class="slider-hint" data-i18n="sim.hintDiversion">Intercepting urban nalas before ghat confluences.</p>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="slider-stp" data-i18n="sim.sliderStp">Sewage Treatment Capacity (%)</label>
+                <output id="val-stp" for="slider-stp">40%</output>
+              </div>
+              <input type="range" id="slider-stp" min="0" max="100" value="40" />
+              <p class="slider-hint" data-i18n="sim.hintStp">Secondary &amp; tertiary STP utilization across Jabalpur.</p>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="slider-dairy" data-i18n="sim.sliderDairy">Dairy &amp; Waste Control (%)</label>
+                <output id="val-dairy" for="slider-dairy">30%</output>
+              </div>
+              <input type="range" id="slider-dairy" min="0" max="100" value="30" />
+              <p class="slider-hint" data-i18n="sim.hintDairy">Biogas containment for dairy effluent &amp; ghat solid waste.</p>
+            </div>
+          </div>
+
+          <!-- Output Card -->
+          <div class="card sim-results" aria-live="polite">
+            <div class="sim-score-banner">
+              <div>
+                <span class="sim-out-label" data-i18n="sim.projectedScore">Projected River Health Score</span>
+                <div class="sim-big-score">
+                  <span id="sim-score">64</span><small>/100</small>
+                </div>
+              </div>
+              <span class="safety-badge" id="sim-class-badge">Class C — Restricted Bathing</span>
+            </div>
+
+            <div class="sim-metrics-row">
+              <div class="sim-mini-card">
+                <span data-i18n="sim.projDo">Projected DO</span>
+                <strong id="sim-do">6.2 mg/L</strong>
+              </div>
+              <div class="sim-mini-card">
+                <span data-i18n="sim.projBod">Projected BOD</span>
+                <strong id="sim-bod">4.8 mg/L</strong>
+              </div>
+              <div class="sim-mini-card">
+                <span data-i18n="sim.loadReduced">Nala Load Reduced</span>
+                <strong id="sim-reduction">31%</strong>
+              </div>
+            </div>
+
+            <!-- Visual River Clarity Bar -->
+            <div class="clarity-section">
+              <div class="clarity-header">
+                <span data-i18n="sim.clarityLabel">Simulated Visual River Clarity</span>
+                <strong id="clarity-status">Moderate Clarity (54%)</strong>
+              </div>
+              <div class="clarity-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54" id="clarity-progressbar">
+                <div class="clarity-fill" id="clarity-fill"></div>
+              </div>
+              <p class="clarity-note" id="sim-interpretation"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Environmental Awareness Hub + Custom Video Showcase -->
+    <section class="section" id="awareness" aria-labelledby="awareness-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="awareness.tag">Civic Education &amp; Local AI Rules</span>
+            <h2 id="awareness-heading" data-i18n="awareness.title">Environmental Awareness Hub</h2>
+            <p class="section-desc" data-i18n="awareness.subtitle">
+              Watch the Narmada conservation briefing and query our bilingual offline Eco-Assistant on drains, NGT guidelines, and ghat stewardship.
+            </p>
+          </div>
+        </div>
+
+        <div class="awareness-layout">
+          <!-- Left: 9:16 Vertical Video Showcase -->
+          <div class="card video-card">
+            <div class="video-card-head">
+              <h3 data-i18n="video.title">Narmada Conservation Briefing</h3>
+              <span class="video-format-pill">9:16</span>
+            </div>
+
+            <div class="video-frame">
+              <video
+                id="awareness-video"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Narmada conservation awareness video"
+              >
+                <source src="./assets/narmada-awareness.mp4" type="video/mp4" />
+                <p data-i18n="video.fallback">Your browser does not support embedded MP4 playback.</p>
+              </video>
+            </div>
+
+            <p class="video-caption" data-i18n="video.caption">
+              Community awareness reel highlighting drain interception, plastic-free ghats, and citizen stewardship along Jabalpur’s Narmada stretch.
+            </p>
+          </div>
+
+          <!-- Right: Interactive Narmada Eco-Assistant -->
+          <div class="card assistant-card">
+            <div class="assistant-head">
+              <div>
+                <h3 data-i18n="assistant.title">Narmada Eco-Assistant</h3>
+                <p class="assistant-sub" data-i18n="assistant.subtitle">
+                  Bilingual rule-based civic guide (100% local, zero paid APIs)
+                </p>
+              </div>
+              <span class="offline-pill" data-i18n="assistant.badge">Offline Ready</span>
+            </div>
+
+            <div class="quick-chips" id="assistant-chips" role="group" aria-label="Quick Questions">
+              <button type="button" class="chip-btn" data-topic="drains" data-i18n="assistant.chipDrains">
+                Why are urban drains critical?
+              </button>
+              <button type="button" class="chip-btn" data-topic="ngt" data-i18n="assistant.chipNgt">
+                NGT conservation goals
+              </button>
+              <button type="button" class="chip-btn" data-topic="ghat" data-i18n="assistant.chipGhat">
+                Safe ghat practices
+              </button>
+              <button type="button" class="chip-btn" data-topic="metrics" data-i18n="assistant.chipMetrics">
+                Explain DO, BOD &amp; pH
+              </button>
+            </div>
+
+            <div class="chat-window" id="chat-messages" aria-live="polite" aria-label="Eco-Assistant Conversation"></div>
+
+            <form class="chat-form" id="chat-form">
+              <label for="chat-input" class="sr-only" data-i18n="assistant.inputLabel">Ask a question about Narmada conservation</label>
+              <input
+                type="text"
+                id="chat-input"
+                autocomplete="off"
+                data-i18n-placeholder="assistant.placeholder"
+                placeholder="Ask about drains, BOD, NGT rules, or ghat safety..."
+              />
+              <button type="submit" class="btn btn-primary" data-i18n="assistant.send">Ask</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Anonymous Citizen Pollution Reporting & Live Feed -->
+    <section class="section section-alt" id="reports" aria-labelledby="reports-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="reports.tag">Zero-PII Civic Vigilance</span>
+            <h2 id="reports-heading" data-i18n="reports.title">Anonymous Citizen Pollution Reporting &amp; Live Feed</h2>
+            <p class="section-desc" data-i18n="reports.subtitle">
+              Flag simulated pollution hotspots without sharing any personal identity. Submissions update alert counts immediately and persist locally.
+            </p>
+          </div>
+        </div>
+
+        <div class="reports-layout">
+          <!-- Left: Strictly Anonymous Form -->
+          <div class="card report-form-card">
+            <div class="privacy-notice" role="note">
+              <strong data-i18n="reports.privacyTitle">Strictly Anonymous Form</strong>
+              <p data-i18n="reports.privacyBody">
+                Zero personal data collected — no name, email, phone number, or tracking IDs are requested or stored.
+              </p>
+            </div>
+
+            <form id="report-form" novalidate>
+              <div class="form-field">
+                <label for="report-location" data-i18n="reports.fieldLocation">Location (Jabalpur Ghat / Drain)</label>
+                <select id="report-location" required></select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="report-category" data-i18n="reports.fieldCategory">Issue Category</label>
+                  <select id="report-category" required></select>
+                </div>
+
+                <div class="form-field">
+                  <label for="report-severity" data-i18n="reports.fieldSeverity">Severity</label>
+                  <select id="report-severity" required></select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <div class="label-with-count">
+                  <label for="report-desc" data-i18n="reports.fieldDesc">Short Observation</label>
+                  <small id="desc-counter">0 / 240</small>
+                </div>
+                <textarea
+                  id="report-desc"
+                  rows="3"
+                  maxlength="240"
+                  required
+                  data-i18n-placeholder="reports.descPlaceholder"
+                  placeholder="Describe visible foam, drain discharge, plastic accumulation, or odor (do not include personal info)..."
+                ></textarea>
+              </div>
+
+              <div class="form-feedback" id="report-feedback" role="alert" aria-live="polite"></div>
+
+              <button type="submit" class="btn btn-primary btn-full" data-i18n="reports.submitBtn">
+                Submit Anonymous Report
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Live Community Hotspot Feed -->
+          <div class="card feed-card">
+            <div class="feed-header">
+              <div>
+                <h3 data-i18n="reports.feedTitle">Community Hotspot Feed</h3>
+                <small id="feed-count-text"></small>
+              </div>
+              <div class="feed-actions">
+                <select id="feed-filter" aria-label="Filter reports by severity">
+                  <option value="all" data-i18n="reports.filterAll">All Severities</option>
+                  <option value="critical" data-i18n="severity.critical">Critical</option>
+                  <option value="high" data-i18n="severity.high">High</option>
+                  <option value="medium" data-i18n="severity.medium">Medium</option>
+                  <option value="low" data-i18n="severity.low">Low</option>
+                </select>
+                <button type="button" id="reset-reports-btn" class="btn btn-ghost btn-sm" data-i18n="reports.resetBtn">
+                  Reset Sample
+                </button>
+              </div>
+            </div>
+
+            <div class="feed-list" id="report-feed" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="footer.title">NarmadaPulse Jabalpur — Project Narmada (PS-03)</strong>
+        <p data-i18n="disclaimer.banner">
+          Prototype using sample &amp; simulated data — predictions and alerts are simulated.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footer.privacy">Zero-PII Civic Prototype • Runs Offline</span>
+        <a href="#top" data-i18n="footer.backTop">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
